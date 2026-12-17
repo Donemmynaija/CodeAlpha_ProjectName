@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Donemmynaija E-Commerce Store</title>
+    <link rel="stylesheet" href="{% static 'Donemmynaija_store/css/Donemmynaija_style.css' %}">
+</head>
+<body>
+    <nav class="Donemmynaija_navbar">
+        <a href="{% url 'Donemmynaija_home' %}" class="Donemmynaija_brand">Donemmynaija Store</a>
+        <div class="Donemmynaija_nav_links">
+            <a href="{% url 'Donemmynaija_home' %}">Products</a>
+            <a href="{% url 'Donemmynaija_cart' %}">
+                Cart <span id="Donemmynaija_cart_badge" class="Donemmynaija_badge">{{ Donemmynaija_cart_count|default:0 }}</span>
+            </a>
+            {% if user.is_authenticated %}
+                <a href="{% url 'Donemmynaija_orders' %}">Orders</a>
+                <a href="{% url 'Donemmynaija_logout' %}">Logout ({{ user.username }})</a>
+            {% else %}
+                <a href="{% url 'Donemmynaija_login' %}">Login</a>
+                <a href="{% url 'Donemmynaija_register' %}">Register</a>
+            {% endif %}
+        </div>
+    </nav>
+
+    <main class="Donemmynaija_container">
+        {% if messages %}
+            {% for Donemmynaija_msg in messages %}
+                <div class="Donemmynaija_alert">{{ Donemmynaija_msg }}</div>
+            {% endfor %}
+        {% endif %}
+
+        {% block Donemmynaija_content %}{% endblock %}
+    </main>
+
+    <footer class="Donemmynaija_footer">
+        <p>&copy; 2026 Donemmynaija E-Commerce Store. All Rights Reserved.</p>
+        <p><strong>Developed by Donemmynaija Software Development / Emmanuel Kolawole Adeyemi</strong></p>
+    </footer>
+
+    <script src="{% static 'Donemmynaija_store/js/Donemmynaija_script.js' %}"></script>
+</body>
+</html>

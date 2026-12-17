@@ -1,0 +1,26 @@
+{% extends 'Donemmynaija_store/Donemmynaija_base.html' %}
+
+{% block Donemmynaija_content %}
+    <div style="display: flex; flex-wrap: wrap; gap: 28px; background: #ffffff; padding: 28px; border-radius: 12px;">
+        <div style="flex: 1; min-width: 280px;">
+            <img src="{{ Donemmynaija_product.Donemmynaija_image_url }}" alt="{{ Donemmynaija_product.Donemmynaija_name }}" style="width: 100%; border-radius: 10px;">
+        </div>
+        <div style="flex: 1; min-width: 280px;">
+            <h1>{{ Donemmynaija_product.Donemmynaija_name }}</h1>
+            <p class="Donemmynaija_category">Category: {{ Donemmynaija_product.Donemmynaija_category }}</p>
+            <p class="Donemmynaija_price">${{ Donemmynaija_product.Donemmynaija_price }}</p>
+            <p style="margin: 16px 0;">{{ Donemmynaija_product.Donemmynaija_description }}</p>
+            <p style="margin-bottom: 18px;"><strong>Stock Available:</strong> {{ Donemmynaija_product.Donemmynaija_stock }}</p>
+
+            <form method="POST" action="{% url 'Donemmynaija_add_to_cart' Donemmynaija_product.id %}">
+                {% csrf_token %}
+                <div class="Donemmynaija_form_group" style="max-width: 130px;">
+                    <label for="Donemmynaija_qty">Quantity</label>
+                    <input type="number" id="Donemmynaija_qty" name="Donemmynaija_quantity" value="1" min="1" max="{{ Donemmynaija_product.Donemmynaija_stock }}">
+                </div>
+                <button type="submit" class="Donemmynaija_btn Donemmynaija_btn_primary">Add to Cart</button>
+                <a href="{% url 'Donemmynaija_home' %}" class="Donemmynaija_btn">Back to Products</a>
+            </form>
+        </div>
+    </div>
+{% endblock %}

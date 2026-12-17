@@ -1,0 +1,22 @@
+{% extends 'Donemmynaija_store/Donemmynaija_base.html' %}
+
+{% block Donemmynaija_content %}
+    <h1>My Orders</h1>
+
+    {% for Donemmynaija_order in Donemmynaija_orders %}
+        <div style="background: #ffffff; padding: 22px; border-radius: 12px; margin-bottom: 18px; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+            <h3>Order #{{ Donemmynaija_order.id }} — <span style="color: #059669;">{{ Donemmynaija_order.Donemmynaija_status }}</span></h3>
+            <p><strong>Placed on:</strong> {{ Donemmynaija_order.Donemmynaija_created_at }}</p>
+            <p><strong>Shipping Address:</strong> {{ Donemmynaija_order.Donemmynaija_shipping_address }}</p>
+            <p><strong>Phone:</strong> {{ Donemmynaija_order.Donemmynaija_phone }}</p>
+            <p><strong>Total Paid:</strong> ${{ Donemmynaija_order.Donemmynaija_total_amount }}</p>
+            <ul style="margin: 10px 0 0 20px;">
+                {% for Donemmynaija_item in Donemmynaija_order.Donemmynaija_items.all %}
+                    <li>{{ Donemmynaija_item.Donemmynaija_quantity }} &times; {{ Donemmynaija_item.Donemmynaija_product.Donemmynaija_name }} (${{ Donemmynaija_item.Donemmynaija_price }} each)</li>
+                {% endfor %}
+            </ul>
+        </div>
+    {% empty %}
+        <p>You have no orders yet. <a href="{% url 'Donemmynaija_home' %}">Go to store</a>.</p>
+    {% endfor %}
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends 'Donemmynaija_store/Donemmynaija_base.html' %}
+
+{% block Donemmynaija_content %}
+    <h1>Shopping Cart</h1>
+
+    {% if Donemmynaija_cart_items %}
+        <table class="Donemmynaija_table">
+            <thead>
+                <tr>
+                    <th>Product</th>
+                    <th>Unit Price</th>
+                    <th>Quantity</th>
+                    <th>Subtotal</th>
+                    <th>Remove</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for Donemmynaija_item in Donemmynaija_cart_items %}
+                    <tr>
+                        <td>{{ Donemmynaija_item.Donemmynaija_product.Donemmynaija_name }}</td>
+                        <td>${{ Donemmynaija_item.Donemmynaija_product.Donemmynaija_price }}</td>
+                        <td>
+                            <form method="POST" action="{% url 'Donemmynaija_update_cart' Donemmynaija_item.Donemmynaija_product.id %}" style="display: flex; gap: 6px;">
+                                {% csrf_token %}
+                                <input type="number" name="Donemmynaija_quantity" value="{{ Donemmynaija_item.Donemmynaija_quantity }}" min="1" style="width: 70px; padding: 5px;">
+                                <button type="submit" class="Donemmynaija_btn">Update</button>
+                            </form>
+                        </td>
+                        <td>${{ Donemmynaija_item.Donemmynaija_subtotal }}</td>
+                        <td>
+                            <a href="{% url 'Donemmynaija_remove_from_cart' Donemmynaija_item.Donemmynaija_product.id %}" class="Donemmynaija_btn Donemmynaija_btn_danger">Remove</a>
+                        </td>
+                    </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <h2>Grand Total: ${{ Donemmynaija_total }}</h2>
+
+        <div class="Donemmynaija_form_box" style="margin: 24px 0;">
+            <h2>Checkout &amp; Order Processing</h2>
+            <form method="POST" action="{% url 'Donemmynaija_checkout' %}">
+                {% csrf_token %}
+                <div class="Donemmynaija_form_group">
+                    <label for="Donemmynaija_shipping_address">Shipping Address</label>
+                    <textarea id="Donemmynaija_shipping_address" name="Donemmynaija_shipping_address" rows="3" required placeholder="Enter street, city, and state..."></textarea>
+                </div>
+                <div class="Donemmynaija_form_group">
+                    <label for="Donemmynaija_phone">Phone Number</label>
+                    <input type="text" id="Donemmynaija_phone" name="Donemmynaija_phone" required placeholder="e.g. +234 800 000 0000">
+                </div>
+                <button type="submit" class="Donemmynaija_btn Donemmynaija_btn_primary">Place Order</button>
+            </form>
+        </div>
+    {% else %}
+        <p>Your cart is empty. <a href="{% url 'Donemmynaija_home' %}">Browse products</a>.</p>
+    {% endif %}
+{% endblock %}

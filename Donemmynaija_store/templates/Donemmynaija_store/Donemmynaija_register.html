@@ -1,0 +1,24 @@
+{% extends 'Donemmynaija_store/Donemmynaija_base.html' %}
+
+{% block Donemmynaija_content %}
+    <div class="Donemmynaija_form_box">
+        <h1>Register Account</h1>
+        <form method="POST">
+            {% csrf_token %}
+            <div class="Donemmynaija_form_group">
+                <label for="Donemmynaija_reg_username">Username</label>
+                <input type="text" id="Donemmynaija_reg_username" name="Donemmynaija_username" required>
+            </div>
+            <div class="Donemmynaija_form_group">
+                <label for="Donemmynaija_reg_email">Email</label>
+                <input type="email" id="Donemmynaija_reg_email" name="Donemmynaija_email" required>
+            </div>
+            <div class="Donemmynaija_form_group">
+                <label for="Donemmynaija_reg_password">Password</label>
+                <input type="password" id="Donemmynaija_reg_password" name="Donemmynaija_password" required>
+            </div>
+            <button type="submit" class="Donemmynaija_btn Donemmynaija_btn_primary" style="width: 100%;">Register</button>
+        </form>
+        <p style="margin-top: 14px;">Already registered? <a href="{% url 'Donemmynaija_login' %}">Login here</a>.</p>
+    </div>
+{% endblock %}

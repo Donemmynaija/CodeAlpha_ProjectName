@@ -1,0 +1,217 @@
+/*
+ * Donemmynaija E-Commerce Store Stylesheet
+ * Developed by Donemmynaija Software Development / Emmanuel Kolawole Adeyemi
+ */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: #f3f4f6;
+    color: #1f2937;
+    line-height: 1.6;
+}
+
+.Donemmynaija_navbar {
+    background-color: #111827;
+    color: #ffffff;
+    padding: 16px 5%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.Donemmynaija_brand {
+    font-size: 1.35rem;
+    font-weight: 700;
+    color: #f59e0b;
+    text-decoration: none;
+}
+
+.Donemmynaija_nav_links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.Donemmynaija_nav_links a {
+    color: #f9fafb;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.Donemmynaija_nav_links a:hover {
+    color: #f59e0b;
+}
+
+.Donemmynaija_badge {
+    background-color: #f59e0b;
+    color: #111827;
+    padding: 2px 8px;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 700;
+    margin-left: 4px;
+}
+
+.Donemmynaija_container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 28px auto;
+    min-height: 70vh;
+}
+
+.Donemmynaija_alert {
+    padding: 12px 16px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    background-color: #ecfdf5;
+    color: #065f46;
+    border: 1px solid #34d399;
+}
+
+.Donemmynaija_search_form {
+    display: flex;
+    gap: 10px;
+    margin: 18px 0 26px;
+}
+
+.Donemmynaija_search_form input {
+    flex: 1;
+    padding: 11px 14px;
+    border: 1px solid #d1d5db;
+    border-radius: 8px;
+    background: #ffffff;
+}
+
+.Donemmynaija_grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 24px;
+}
+
+.Donemmynaija_card {
+    background: #ffffff;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+    display: flex;
+    flex-direction: column;
+}
+
+.Donemmynaija_card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+}
+
+.Donemmynaija_card_body {
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.Donemmynaija_category {
+    font-size: 0.85rem;
+    color: #6b7280;
+    margin-top: 4px;
+}
+
+.Donemmynaija_price {
+    color: #059669;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin: 10px 0;
+}
+
+.Donemmynaija_btn {
+    display: inline-block;
+    background-color: #111827;
+    color: #ffffff;
+    padding: 10px 15px;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    font-size: 0.92rem;
+}
+
+.Donemmynaija_btn:hover {
+    background-color: #374151;
+}
+
+.Donemmynaija_btn_primary {
+    background-color: #f59e0b;
+    color: #111827;
+    font-weight: 700;
+}
+
+.Donemmynaija_btn_primary:hover {
+    background-color: #d97706;
+}
+
+.Donemmynaija_btn_danger {
+    background-color: #dc2626;
+    color: #ffffff;
+}
+
+.Donemmynaija_form_box {
+    max-width: 500px;
+    margin: 24px auto;
+    background: #ffffff;
+    padding: 28px;
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.Donemmynaija_form_group {
+    margin-bottom: 16px;
+}
+
+.Donemmynaija_form_group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+}
+
+.Donemmynaija_form_group input,
+.Donemmynaija_form_group textarea {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+}
+
+.Donemmynaija_table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #ffffff;
+    margin-bottom: 22px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.05);
+}
+
+.Donemmynaija_table th,
+.Donemmynaija_table td {
+    padding: 13px 16px;
+    border-bottom: 1px solid #e5e7eb;
+    text-align: left;
+}
+
+.Donemmynaija_footer {
+    background-color: #111827;
+    color: #d1d5db;
+    text-align: center;
+    padding: 22px 16px;
+    margin-top: 48px;
+}

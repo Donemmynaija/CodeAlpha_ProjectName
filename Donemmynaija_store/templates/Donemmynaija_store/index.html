@@ -1,0 +1,33 @@
+{% extends 'Donemmynaija_store/Donemmynaija_base.html' %}
+
+{% block Donemmynaija_content %}
+    <h1>Storefront Products</h1>
+
+    <form method="GET" action="{% url 'Donemmynaija_home' %}" class="Donemmynaija_search_form">
+        <input type="text" name="q" placeholder="Search products by name..." value="{{ Donemmynaija_query }}">
+        <button type="submit" class="Donemmynaija_btn Donemmynaija_btn_primary">Search</button>
+    </form>
+
+    <div class="Donemmynaija_grid">
+        {% for Donemmynaija_product in Donemmynaija_products %}
+            <div class="Donemmynaija_card">
+                <img src="{{ Donemmynaija_product.Donemmynaija_image_url }}" alt="{{ Donemmynaija_product.Donemmynaija_name }}">
+                <div class="Donemmynaija_card_body">
+                    <h3>{{ Donemmynaija_product.Donemmynaija_name }}</h3>
+                    <p class="Donemmynaija_category">{{ Donemmynaija_product.Donemmynaija_category }}</p>
+                    <p class="Donemmynaija_price">${{ Donemmynaija_product.Donemmynaija_price }}</p>
+                    <div style="margin-top: auto; display: flex; gap: 8px;">
+                        <a href="{% url 'Donemmynaija_product_detail' Donemmynaija_product.id %}" class="Donemmynaija_btn">Details</a>
+                        <form method="POST" action="{% url 'Donemmynaija_add_to_cart' Donemmynaija_product.id %}" class="Donemmynaija_ajax_cart_form">
+                            {% csrf_token %}
+                            <input type="hidden" name="Donemmynaija_quantity" value="1">
+                            <button type="submit" class="Donemmynaija_btn Donemmynaija_btn_primary">Add to Cart</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        {% empty %}
+            <p>No products match your search.</p>
+        {% endfor %}
+    </div>
+{% endblock %}
